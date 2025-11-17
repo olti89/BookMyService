@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings | BookMyService</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <a href="user.html"><img src="/images/log.png" alt="BookMyService" /></a>
+    </div>
+    <nav class="menu">
+      <a href="user.html">Home</a>
+      <a href="mybookings.html">My Bookings</a>
+      <a href="#">Settings</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <main class="settings-section">
+    <h2>Profile Settings ⚙️</h2>
+    <form class="settings-form">
+      <label>Full Name:</label>
+      <input type="text" placeholder="Enter a New Name" required />
+
+      <label>Email:</label>
+      <input type="email" value="user@example.com" required />
+
+      <label>Phone Number:</label>
+      <input type="tel" value="+383..." required />
+
+      <label>Password:</label>
+      <input type="password" placeholder="Enter new password" />
+
+      <label>Confirm Password:</label>
+      <input type="password" placeholder="Confirm new password" />
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </main>
+</body>
+</html>
+
+
+<script>
+document.querySelector(".settings-form").addEventListener("submit", function(e) {
+  const password = document.querySelectorAll('input[type="password"]')[0].value;
+  const confirmPassword = document.querySelectorAll('input[type="password"]')[1].value;
+
+  if (password && password.length < 6) {
+    alert("Password must be at least 6 characters long.");
+    e.preventDefault();
+    return;
+  }
+
+  if (password && password !== confirmPassword) {
+    alert("Passwords do not match.");
+    e.preventDefault();
+    return;
+  }
+
+  alert("Profile settings updated successfully!");
+});
+</script>

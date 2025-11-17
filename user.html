@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard - BookMyService</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .profile-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-icon {
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .profile-dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: #fff;
+      min-width: 160px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .profile-dropdown-content a {
+      padding: 12px 16px;
+      display: block;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .profile-dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .profile-dropdown:hover .profile-dropdown-content {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="info">
+      <span>📘<b>BookMyService</b></span>
+      <span>📍Prishtine</span>
+      <span>🕒24h Support</span>
+    </div>
+    <div class="contacts">
+      <span>📞 +383 44666444</span>
+      <span>📞 +383 45645646</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="user.html"><img src="/images/log.png" alt="BookMyService" /></a>
+      <p><i>Book Now!</i></p>
+    </div>
+
+    <nav class="menu" id="mainMenu">
+      <a href="bookinguser.html">Home Services🏠</a>
+      <a href="bookinguser.html">Car Services 🚗</a>
+      <a href="bookinguser.html">Beauty 💅</a>
+      <a href="bookinguser.html">Education 📚</a>
+      <a href="bookinguser.html">Tech 💻</a>
+      <a href="bookinguser.html">Events 🎉</a>
+      <a href="bookinguser.html">Transport 🚚</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="profile-dropdown">
+        <div class="profile-icon">U</div>
+        <div class="profile-dropdown-content">
+          <a href="/php/mybookings.php">My Bookings</a>
+          <a href="/php/settings.php">Settings</a>
+          <a href="index.html">Logout</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">&#9776;</div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Find and Book the Services You Need, Quickly and Easily!</h1>
+      <p>Find & book services instantly! From home repairs to beauty treatments, BookMyService connects you with
+        trusted professionals near you.</p>
+      <a href="bookinguser.html" class="btn">Book Now</a>
+<form action="/php/search.php" method="GET" style="display: flex; gap: 10px;">
+    <input type="text" name="query" placeholder="Search for a service..." class="search-bar" required>
+    <button type="submit" class="btn">Search</button>
+</form>    </div>
+    <div class="hero-image slider">
+      <div class="slides">
+        <img src="/images/background.png" alt="Truck 1" class="slide active">
+        <img src="/images/transportback.png" alt="Truck 2" class="slide">
+        <img src="/images/service.png" alt="Truck 3" class="slide">
+        <img src="/images/mechanic.png" alt="Truck 4" class="slide">
+        <img src="/images/it.png" alt="Truck 5" class="slide">
+        <img src="images/party.png" alt="Truck 6" class="slide">
+      </div>
+      <button class="prev" onclick="prevSlide()">❮</button>
+      <button class="next" onclick="nextSlide()">❯</button>
+    </div>
+  </section>
+
+  <!-- Sub Section -->
+  <section class="sub-section">
+    <h2><a href="#services">⬇ Services ⬇</a></h2>
+  </section>
+
+  <section class="services-section" id="services">
+    <h2>Most requested services</h2>
+    <div id="homeservices">
+      <div class="service-cards">
+        <div class="card">
+          <img src="/images/repair.png" alt="Riparime Shtëpie">
+          <h3>Home Repairs</h3>
+          <p>Electricians, plumbers, and more – everything your home needs.</p>
+          <a href="bookinguser.html" class="btn">Book Now</a>
+        </div>
+        <div class="card">
+          <img src="/images/cleaning.png" alt="Pastrime Profesionale">
+          <h3>Professional Cleaning</h3>
+          <p>Cleaning services for homes, offices, and other spaces.</p>
+          <a href="bookinguser.html"class="btn">Book Now</a>
+        </div>
+        <div class="card">
+          <img src="/images/beauty.png" alt="Kujdes Personal">
+          <h3>Personal Care</h3>
+          <p>Hairdressers, beauty treatments, and relaxation services at home.</p>
+          <a href="bookinguser.html" class="btn">Book Now</a>
+        </div>
+        <div class="card">
+          <img src="/images/moving.png" alt="Shërbime Transporti">
+          <h3>Transport Services</h3>
+          <p>Help with moving or transporting items by trusted professionals.</p>
+          <a href="bookinguser.html" class="btn">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="howitworks">
+    <h2>How It Works ?</h2>
+    <div class="steps">
+      <div class="step"><h3>1. Search <br>🔎</h3><p>Find the service you need by browsing or searching.</p></div>
+      <div class="step"><h3>2. Choose <br>👇</h3><p>Select a trusted professional near you.</p></div>
+      <div class="step"><h3>3. Book <br>📗</h3><p>Pick a date and book instantly online.</p></div>
+      <div class="step"><h3>4. Relax <br> ☺️</h3><p>Enjoy the service while we take care of the rest.</p></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <h2>Our Impact</h2>
+    <div class="stats-grid">
+      <div class="stat-item"><div class="circle">✅</div><h3>500+</h3><p>Services Booked</p></div>
+      <div class="stat-item"><div class="circle">👥</div><h3>300+</h3><p>Verified Professionals</p></div>
+      <div class="stat-item"><div class="circle">🌍</div><h3>7</h3><p>Cities Served</p></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- About -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-text">
+        <h2>About Us 🙌</h2>
+        <p><strong>BookMyService</strong> simplifies your life by connecting you with verified professionals.</p>
+        <p>From Prishtine to more cities, we offer hassle-free bookings for home, events, beauty, and more.</p>
+        <p>With 24/7 support, we're here to help you get things done.</p>
+        <a href="bookinguser.html" class="btn">Book Now</a>
+      </div>
+      <div class="about-image">
+        <img src="/images/aboutus.png" alt="About BookMyService" />
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="/images/log.png" alt="BookMyService Logo" />
+        <p>Your trusted service booking platform.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#howitworks">How It Works</a></li>
+          <li><a href="#">My Bookings</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 Prishtine, Kosovo</p>
+        <p>📞 +383 44666444</p>
+        <p>📧 support@bookmyservice.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 BookMyService. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

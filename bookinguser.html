@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Service | BookMyService</title>
+
+    <link rel="stylesheet" href="bookingstyle.css">
+</head>
+<style>
+    .profile-dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .profile-icon {
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #ccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .profile-dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background-color: #fff;
+        min-width: 160px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+    }
+
+    .profile-dropdown-content a {
+        padding: 12px 16px;
+        display: block;
+        text-decoration: none;
+        color: #000;
+    }
+
+    .profile-dropdown-content a:hover {
+        background-color: #f1f1f1;
+    }
+
+    .profile-dropdown:hover .profile-dropdown-content {
+        display: block;
+    }
+</style>
+
+<body>
+    <audio id="notifSound" src="sounds/ringtone-you-would-be-glad-to-know.ogg" preload="auto"></audio>
+
+    <div class="top-bar">
+        <div class="info">
+            <span>📘<b>BookMyService</b></span>
+            <span>📍Prishtine</span>
+            <span>🕒24h Support</span>
+        </div>
+        <div class="contacts">
+            <span>📞 +383 44666444</span>
+            <span>📞 +383 45645646</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="/images/log.png" alt="BookMyService" /></a>
+            <p><i>Book Now!</i></p>
+        </div>
+
+        <nav class="menu" id="mainMenu">
+            <a href="#">Home Services🏠</a>
+            <a href="#">Car Services 🚗</a>
+            <a href="#">Beauty 💅</a>
+            <a href="#">Education 📚</a>
+            <a href="#">Technology 💻</a>
+            <a href="#">Events 🎉</a>
+            <a href="#">Transport 🚚</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="profile-dropdown">
+                <div class="profile-icon">U</div>
+                <div class="profile-dropdown-content">
+                    <a href="/php/mybookings.php">My Bookings</a>
+                    <a href="/php/settings.php">Settings</a>
+                    <a href="index.html">Logout</a>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">&#9776;</div>
+        </div>
+
+
+    </header>
+
+
+    <div class="form-group" id="searchBarContainer" style="display: none;">
+        <label for="searchInput">🔍 Search Providers</label>
+        <input type="text" id="searchInput" placeholder="Search by provider name or phone..." />
+    </div>
+
+    <div class="container">
+        <h2>Select a Service</h2>
+
+        <div class="cards" id="serviceCards">
+            <div class="card" data-value="home"><span>🛠️</span> Home Repairs</div>
+            <div class="card" data-value="cleaning"><span>🧹</span> Cleaning</div>
+            <div class="card" data-value="beauty"><span>💅</span> Beauty & Wellness</div>
+            <div class="card" data-value="education"><span>📚</span> Education</div>
+            <div class="card" data-value="it"><span>💻</span> IT Support</div>
+            <div class="card" data-value="transport"><span>🚚</span> Transport</div>
+            <div class="card" data-value="events"><span>🎉</span> Events</div>
+            <div class="card" data-value="carservices"><span>🚗</span> Car Services</div>
+            <div class="card" data-value="health"><span>🏋️</span> Health & Wellness</div>
+            <div class="card" data-value="shopping"><span>🛒</span> Shopping & Errands</div>
+            <div class="card" data-value="creative"><span>📸</span> Creative Services</div>
+            <div class="card" data-value="hospital"><span>🚑</span> Hospital Services</div>
+            <div class="card" data-value="security"><span>🔒</span> Security Services</div>
+        </div>
+
+        <!-- Provider section -->
+        <div id="providerSection" style="display: none; grid-column: 1 / -1;">
+            <h3 style="margin-top: 20px;">Available Providers in Prishtine</h3>
+            <div class="cards" id="providersContainer" style="margin-top: 10px;">
+                <!-- Provider cards will be inserted here -->
+            </div>
+        </div>
+        <div class="form-group">
+<form action="/php/bookinguser.php" method="POST">
+    <input type="hidden" id="selectedCategory" name="category" value="carservices" />
+    <input type="hidden" id="selectedProvider" name="provider" value="AutoFix Co" />
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="phone">Phone</label>
+    <input type="number" id="phone" name="phone" required />
+
+    <label for="date">Preferred Date</label>
+    <input type="date" id="date" name="date" required />
+
+    <label for="time">Preferred Time</label>
+    <input type="time" id="time" name="time" required />
+
+    <label for="details">Job Description</label>
+    <textarea id="details" name="details" required></textarea>
+
+    <button type="submit">Confirm Booking</button>
+</form>
+
+
+        </div>
+
+        <div class="back-home">
+            <p><a href="index.html">← Back to Home</a></p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="/images/log.png" alt="BookMyService Logo" />
+                <p>Your trusted service booking platform.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#howitworks">How It Works</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>📍 Prishtine, Kosovo</p>
+                <p>📞 +383 44666444</p>
+                <p>📧 support@bookmyservice.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 BookMyService. All rights reserved.</p>
+        </div>
+    </footer>
+    <div id="notification" class="notification">Rezervimi u bë me sukses!</div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const categoryInput = document.getElementById('selectedCategory');
+        const providerInput = document.getElementById('selectedProvider');
+        const providerSection = document.getElementById('providerSection');
+        const providersContainer = document.getElementById('providersContainer');
+
+        const serviceProviders = {
+            home: [
+                { name: "FixPro Home Repairs", phone: "+383 49 111 111", price: "20€" },
+                { name: "Prishtina Handyman", phone: "+383 44 222 222", price: "18€" },
+                { name: "DomiFix Services", phone: "+383 45 333 444", price: "25€" },
+                { name: "NdreqShtepinë", phone: "+383 48 444 555", price: "22€" },
+                { name: "ShtepiPro", phone: "+383 43 123 321", price: "24€" },
+                { name: "HomeFix Kosovo", phone: "+383 46 111 222", price: "23€" },
+                { name: "Tirana HomeCare", phone: "+355 68 333 4444", price: "26€" },
+                { name: "Repair Experts", phone: "+383 49 444 555", price: "21€" },
+                { name: "FastFix Home", phone: "+383 44 555 666", price: "19€" },
+                { name: "HomeHero Services", phone: "+383 43 666 777", price: "27€" },
+                { name: "NdërtoShtepinë", phone: "+383 48 777 888", price: "28€" },
+                { name: "Prishtina Fixers", phone: "+383 45 888 999", price: "20€" },
+                { name: "Shtepi Ndreq", phone: "+383 49 999 111", price: "22€" },
+                { name: "SafeHome Repairs", phone: "+383 44 111 222", price: "23€" },
+
+            ],
+            cleaning: [
+                { name: "CleanPro", phone: "+383 44 333 333", price: "15€" },
+                { name: "Sparkle Services", phone: "+383 45 444 444", price: "17€" },
+                { name: "PastroShtepinë", phone: "+383 49 555 555", price: "14€" },
+                { name: "FreshHome Cleaners", phone: "+383 43 777 888", price: "16€" },
+                { name: "AlbClean", phone: "+383 46 666 777", price: "13€" },
+                { name: "CleanMaster Kosovo", phone: "+383 44 111 444", price: "18€" },
+                { name: "Tirana Cleaners", phone: "+355 68 777 8888", price: "16€" },
+                { name: "Spotless Crew", phone: "+383 49 333 222", price: "15€" },
+                { name: "ShëndetPastrim", phone: "+383 44 222 111", price: "17€" },
+                { name: "EcoClean Kosovo", phone: "+383 45 444 555", price: "14€" },
+                { name: "BrightHomes", phone: "+383 43 555 666", price: "15€" },
+                { name: "Clean&Go", phone: "+383 46 111 333", price: "16€" },
+                { name: "Prishtina Clean Team", phone: "+383 49 222 444", price: "18€" },
+                { name: "AlbSparkle", phone: "+355 67 555 7777", price: "14€" },
+                { name: "Fresh & Clean", phone: "+383 44 666 555", price: "16€" },
+                { name: "SafeClean Kosovo", phone: "+383 45 888 777", price: "15€" },
+                { name: "Perfect Shine", phone: "+383 43 999 888", price: "17€" },
+                { name: "Tirana Sparkle", phone: "+355 69 101 2020", price: "16€" },
+                { name: "Kosova Cleaners", phone: "+383 46 222 333", price: "15€" }
+            ],
+            beauty: [
+                { name: "Beauty Bliss", phone: "+383 46 555 555", price: "25€" },
+                { name: "Nails & More", phone: "+383 49 666 666", price: "30€" },
+                { name: "GlamZone", phone: "+383 45 777 777", price: "28€" },
+                { name: "Estetika Belle", phone: "+383 44 888 999", price: "27€" },
+                { name: "Kosova Beauty", phone: "+383 43 222 111", price: "22€" },
+                { name: "BellaKosova", phone: "+383 49 444 333", price: "29€" },
+                { name: "Tirana Glam", phone: "+355 68 666 5555", price: "31€" },
+                { name: "Elegant Touch", phone: "+383 45 111 222", price: "26€" },
+                { name: "LuxBeauty", phone: "+383 44 555 666", price: "28€" },
+                { name: "Shine Studio", phone: "+383 49 777 888", price: "27€" },
+                { name: "Kosova Nails", phone: "+383 43 888 999", price: "30€" },
+                { name: "GlowUp", phone: "+383 46 999 111", price: "25€" },
+                { name: "PerfectLook", phone: "+383 44 333 222", price: "29€" },
+                { name: "Elite Beauty", phone: "+355 69 777 8888", price: "32€" },
+
+            ],
+            education: [
+                { name: "Math Tutors Prishtine", phone: "+383 48 777 777", price: "10€/h" },
+                { name: "Language Academy", phone: "+383 44 888 888", price: "12€/h" },
+                { name: "Tirana EduCenter", phone: "+355 68 999 0000", price: "11€/h" },
+                { name: "EduSmart Kosovo", phone: "+383 49 111 222", price: "13€/h" },
+                { name: "Alpha Learning", phone: "+383 45 333 222", price: "15€/h" },
+                { name: "Kosova Academy", phone: "+383 46 444 555", price: "14€/h" },
+                { name: "Tirana Tutors", phone: "+355 67 666 7777", price: "13€/h" },
+                { name: "LearnFast", phone: "+383 44 555 666", price: "11€/h" },
+                { name: "EduPro Kosovo", phone: "+383 43 777 888", price: "15€/h" },
+                { name: "SmartKids Academy", phone: "+383 49 888 999", price: "12€/h" },
+                { name: "BrightMinds", phone: "+383 45 111 222", price: "14€/h" },
+
+            ],
+            it: [
+                { name: "IT Fixers", phone: "+383 43 999 999", price: "20€" },
+                { name: "Tech Support 24/7", phone: "+383 45 101 010", price: "22€" },
+                { name: "PC Doktori", phone: "+383 49 111 999", price: "18€" },
+                { name: "KosovaTech Help", phone: "+383 44 555 000", price: "19€" },
+                { name: "IT Shërbime", phone: "+355 69 222 3333", price: "21€" },
+                { name: "TechPro Kosovo", phone: "+383 46 333 444", price: "20€" },
+                { name: "Tirana IT Experts", phone: "+355 68 444 5555", price: "23€" },
+                { name: "FixIT Team", phone: "+383 44 666 777", price: "21€" },
+                { name: "CyberKosova", phone: "+383 49 555 666", price: "22€" },
+                { name: "Tech Solutions", phone: "+383 43 777 888", price: "19€" },
+                { name: "IT Masters", phone: "+383 46 888 999", price: "24€" },
+                { name: "SmartTech", phone: "+383 44 999 111", price: "20€" },
+                { name: "Tirana Cyber Support", phone: "+355 69 000 1111", price: "22€" },
+                { name: "ProFix IT", phone: "+383 49 111 222", price: "23€" },
+                { name: "Kosova Net Support", phone: "+383 43 333 444", price: "21€" },
+                { name: "IT Care", phone: "+383 45 444 555", price: "20€" },
+                { name: "FixTech", phone: "+383 46 555 666", price: "22€" },
+                { name: "Tirana IT Services", phone: "+355 67 666 7777", price: "23€" },
+                { name: "TechAssist Kosovo", phone: "+383 44 777 888", price: "21€" }
+            ],
+            transport: [
+                { name: "FastMove Transport", phone: "+383 49 202 020", price: "30€" },
+                { name: "Quick Logistics", phone: "+383 44 303 030", price: "35€" },
+                { name: "Transporti Besnik", phone: "+383 45 404 404", price: "32€" },
+                { name: "AlbTrans Movers", phone: "+355 68 505 5055", price: "29€" },
+                { name: "Prishtina Movers", phone: "+383 43 606 707", price: "34€" },
+                { name: "FastTrack Kosovo", phone: "+383 46 707 808", price: "31€" },
+                { name: "Tirana Express", phone: "+355 67 606 7070", price: "30€" },
+                { name: "SafeMove", phone: "+383 49 808 909", price: "33€" },
+                { name: "QuickShip Kosovo", phone: "+383 44 909 010", price: "28€" },
+                { name: "TransportPro", phone: "+383 43 101 202", price: "32€" },
+                { name: "Express Logistics", phone: "+383 46 202 303", price: "31€" },
+
+            ],
+            events: [
+                { name: "Event Masters", phone: "+383 47 404 040", price: "100€" },
+                { name: "Party Central", phone: "+383 48 505 050", price: "90€" },
+                { name: "FestëPro", phone: "+383 49 606 606", price: "95€" },
+                { name: "Tirana Events", phone: "+355 69 707 7070", price: "105€" },
+                { name: "Kosova Party Setup", phone: "+383 43 808 808", price: "110€" },
+                { name: "EventPlus Kosovo", phone: "+383 44 909 909", price: "100€" },
+                { name: "Party Experts", phone: "+383 45 010 101", price: "98€" },
+                { name: "Event Solutions", phone: "+383 49 111 222", price: "102€" },
+                { name: "Kosova Celebrations", phone: "+383 43 222 333", price: "97€" },
+                { name: "Tirana Party Makers", phone: "+355 67 121 2121", price: "99€" },
+                { name: "FestPro", phone: "+383 44 333 444", price: "103€" },
+                { name: "Event Creations", phone: "+383 46 444 555", price: "100€" },
+                { name: "Kosova Events", phone: "+383 49 555 666", price: "95€" },
+                { name: "PartyKing", phone: "+383 43 666 777", price: "101€" },
+                { name: "Tirana Events Co.", phone: "+355 68 777 8888", price: "104€" },
+                { name: "EventWave", phone: "+383 44 888 999", price: "99€" },
+                { name: "Party Central Kosovo", phone: "+383 49 999 000", price: "102€" },
+                { name: "CelebratePro", phone: "+383 43 111 222", price: "98€" },
+                { name: "Kosova Party Experts", phone: "+355 69 333 4444", price: "100€" }
+            ],
+            carservices: [
+                { name: "AutoFix Garage", phone: "+383 44 606 060", price: "25€" },
+                { name: "Prishtine CarCare", phone: "+383 45 707 070", price: "30€" },
+                { name: "Shërbime Auto", phone: "+383 49 808 808", price: "28€" },
+                { name: "Tirana AutoServis", phone: "+355 68 909 9099", price: "27€" },
+                { name: "EuroGarage", phone: "+383 43 010 010", price: "32€" },
+                { name: "CarFix Kosovo", phone: "+383 44 121 212", price: "26€" },
+                { name: "AutoCare Tirana", phone: "+355 67 343 4343", price: "28€" },
+                { name: "SpeedyFix", phone: "+383 49 232 323", price: "29€" },
+                { name: "CarClinic", phone: "+383 45 343 434", price: "27€" },
+                { name: "FixIt Garage", phone: "+383 43 454 545", price: "30€" },
+                { name: "AutoRepair Kosova", phone: "+383 44 565 656", price: "26€" },
+                { name: "Tirana MotorCare", phone: "+355 69 676 7676", price: "28€" },
+                { name: "ProAuto Service", phone: "+383 49 787 878", price: "27€" },
+                { name: "QuickFix Garage", phone: "+383 43 898 989", price: "29€" },
+
+            ], creative: [
+                { name: "Creative Minds Studio", phone: "+383 44 121 212", price: "40€" },
+                { name: "DesignPro Agency", phone: "+383 45 131 313", price: "45€" },
+                { name: "Artisan Creatives", phone: "+383 49 141 414", price: "50€" },
+                { name: "VisualCraft Kosovo", phone: "+383 43 151 515", price: "42€" },
+                { name: "Tirana Design Hub", phone: "+355 68 161 6161", price: "47€" }
+            ],
+
+            hospital: [
+                { name: "Prishtina General Hospital", phone: "+383 44 202 020", price: "Emergency Care" },
+                { name: "Kosova Medical Center", phone: "+383 45 212 121", price: "Consultation" },
+                { name: "Tirana Health Clinic", phone: "+355 68 222 2222", price: "Check-up" },
+                { name: "SafeCare Hospital", phone: "+383 49 232 323", price: "Surgery" },
+                { name: "Medic Kosovo", phone: "+383 43 242 424", price: "Diagnostics" }
+            ],
+
+            security: [
+                { name: "SafeGuard Security", phone: "+383 44 303 030", price: "Hourly" },
+                { name: "Kosova Secure", phone: "+383 45 313 131", price: "Daily" },
+                { name: "Tirana Protection Services", phone: "+355 68 323 2323", price: "Contract" },
+                { name: "Alert Security", phone: "+383 49 333 333", price: "24/7 Monitoring" },
+                { name: "Shield Security Group", phone: "+383 43 343 434", price: "On-Demand" }
+            ],
+            shopping: [
+                { name: "ETC Shopping Center", phone: "+383 44 111 111", price: "" },
+                { name: "City Park Shopping Center", phone: "+383 44 222 222", price: "" },
+                { name: "Prishtina Mall", phone: "+383 44 333 333", price: "" },
+                { name: "Koco & Co", phone: "+383 44 444 444", price: "" },
+                { name: "Conad Prishtina", phone: "+383 44 555 555", price: "" },
+                { name: "Spar Prishtina", phone: "+383 44 666 666", price: "" },
+                { name: "Viva Fresh Store", phone: "+383 44 777 777", price: "" },
+                { name: "Big Market", phone: "+383 44 888 888", price: "" },
+                { name: "Albi Market", phone: "+383 44 999 999", price: "" },
+                { name: "Bejtush Grocery", phone: "+383 44 101 010", price: "" },
+                { name: "Jet Market", phone: "+383 44 202 020", price: "" },
+                { name: "Extra Market", phone: "+383 44 303 030", price: "" },
+                { name: "Interex Supermarket", phone: "+383 44 404 040", price: "" },
+                { name: "Euro Shop", phone: "+383 44 505 050", price: "" },
+                { name: "Depo", phone: "+383 44 606 060", price: "" },
+                { name: "Al-Pet Shop", phone: "+383 44 707 070", price: "" },
+                { name: "Prima Market", phone: "+383 44 808 080", price: "" },
+                { name: "Drita Market", phone: "+383 44 909 090", price: "" },
+                { name: "Blerimi Grocery", phone: "+383 44 111 222", price: "" },
+                { name: "Golden Store", phone: "+383 44 222 333", price: "" }
+            ],
+            health: [
+
+                { name: "FitZone Gym", phone: "+383 44 707 070", price: "" },
+                { name: "Prima Wellness", phone: "+383 44 808 080", price: "" },
+                { name: "Drita Fitness Center", phone: "+383 44 909 090", price: "" },
+                { name: "Blerimi Yoga Studio", phone: "+383 44 111 222", price: "" },
+                { name: "Golden Health Club", phone: "+383 44 222 333", price: "" }
+
+            ]
+        };
+
+
+
+        // Helper: fix data-value for correct mapping
+        const normalize = {
+            "carservices": "carservices",
+            "home": "home",
+            "cleaning": "cleaning",
+            "beauty": "beauty",
+            "education": "education",
+            "it": "it",
+            "transport": "transport",
+            "events": "events",
+            "shopping": "shopping",
+            "health": "health",
+            "creative": "creative",
+            "hospital": "hospital",
+            "security": "security"
+        };
+
+        // Service category selection
+        cards.forEach(card => {
+            if (card.parentElement.id === 'serviceCards') {
+                card.addEventListener('click', () => {
+                    cards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    const selectedCategory = normalize[card.dataset.value];
+                    categoryInput.value = selectedCategory;
+                    renderProviders(selectedCategory);
+                });
+            }
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', e => {
+            if (!categoryInput.value) {
+                alert("Please select a service before submitting.");
+                e.preventDefault();
+            }
+            if (!providerInput.value) {
+                alert("Please select a provider before submitting.");
+                e.preventDefault();
+            }
+        });
+
+        function renderProviders(category) {
+            const providers = serviceProviders[category] || [];
+            const searchInput = document.getElementById('searchInput');
+            document.getElementById('searchBarContainer').style.display = 'block';
+
+            searchInput.value = ''; // clear previous search
+            providersContainer.innerHTML = '';
+            providerInput.value = ''; // reset selected provider
+
+            if (providers.length === 0) {
+                providersContainer.innerHTML = '<p>No providers found for this category.</p>';
+            } else {
+                providers.forEach(provider => {
+                    const card = document.createElement('div');
+                    card.className = 'card provider-card';
+                    card.innerHTML = `
+                        <span>👤</span>
+                        <strong>${provider.name}</strong><br/>
+                        📞 ${provider.phone}<br/>
+                        💶 ${provider.price || 'Price not specified'}
+                    `;
+
+                    // Add click event to select provider
+                    card.addEventListener('click', function () {
+                        // Remove selected class from all provider cards
+                        document.querySelectorAll('.provider-card').forEach(c => {
+                            c.classList.remove('selected');
+                        });
+                        // Add selected class to clicked card
+                        this.classList.add('selected');
+                        // Store the selected provider
+                        providerInput.value = provider.name;
+                    });
+
+                    providersContainer.appendChild(card);
+                });
+            }
+
+            providerSection.style.display = 'block';
+            providerSection.scrollIntoView({ behavior: 'smooth' });
+
+            // Setup live filtering
+            searchInput.oninput = function () {
+                const query = this.value.toLowerCase();
+                const filtered = providers.filter(p =>
+                    p.name.toLowerCase().includes(query) ||
+                    p.phone.toLowerCase().includes(query)
+                );
+
+                providersContainer.innerHTML = '';
+                if (filtered.length === 0) {
+                    providersContainer.innerHTML = '<p>No matching providers found.</p>';
+                } else {
+                    filtered.forEach(provider => {
+                        const card = document.createElement('div');
+                        card.className = 'card provider-card';
+                        card.innerHTML = `
+                            <span>👤</span>
+                            <strong>${provider.name}</strong><br/>
+                            📞 ${provider.phone}<br/>
+                            💶 ${provider.price || 'Price not specified'}
+                        `;
+
+                        // Add click event for filtered results too
+                        card.addEventListener('click', function () {
+                            document.querySelectorAll('.provider-card').forEach(c => {
+                                c.classList.remove('selected');
+                            });
+                            this.classList.add('selected');
+                            providerInput.value = provider.name;
+                        });
+
+                        providersContainer.appendChild(card);
+                    });
+                }
+            };
+        }
+
+        document.querySelectorAll("#mainMenu a").forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("active");
+                hamburger.innerHTML = "&#9776;";
+            });
+        });
+
+        function showNotification(message) {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        
+
+         function showNotification(message) {
+            const notif = document.getElementById('notification');
+            const sound = document.getElementById('notifSound');
+
+            notif.textContent = message;
+            notif.classList.add('show');
+            sound.play(); // luaj tingullin
+
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+
+        
+
+  
+
+    </script>
+</body>
+
+</html>

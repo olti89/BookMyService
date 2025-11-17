@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register as Provider | BookMyService</title>
+  <link rel="stylesheet" href="registerprovider.css" />
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-form">
+
+      <h2>Provider Registration</h2>
+      <p>Join BookMyService as a trusted service provider</p>
+
+<form action="php/register_provider.php" method="POST">
+  <input type="text" name="full_name" placeholder="Full Name" required />
+  <input type="email" name="email" placeholder="Email" required />
+  <input type="tel" name="phone" placeholder="Phone Number" required />
+  <input type="text" name="company_name" placeholder="Company Name" required />
+  <textarea name="description" placeholder="Short Description of Services" required rows="4" style="resize: vertical;"></textarea>
+  
+  <input type="password" name="password" placeholder="Password" required />
+  <input type="password" name="confirm_password" placeholder="Confirm Password" required />
+
+  <!-- Birthday -->
+  <label for="birthday">Birthday:</label>
+  <input type="date" id="birthday" name="birthday" required />
+
+  <!-- Gender -->
+  <label>Gender:</label>
+  <div class="gender-options">
+    <label><input type="radio" name="gender" value="male" required /> Male</label>
+    <label><input type="radio" name="gender" value="female" required /> Female</label>
+    <label><input type="radio" name="gender" value="other" required /> Other</label>
+  </div>
+
+  <button type="submit">Register as Provider</button>
+  <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+</form>
+
+    </div>
+
+
+
+</body>
+</html>
+
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+  const email = document.querySelector('input[type="email"]').value;
+  const phone = document.querySelector('input[type="tel"]').value;
+  const description = document.querySelector('textarea').value;
+  const password = document.querySelectorAll('input[type="password"]')[0].value;
+  const confirmPassword = document.querySelectorAll('input[type="password"]')[1].value;
+  const birthday = document.querySelector('input[type="date"]').value;
+
+  // Email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert("Please enter a valid email address.");
+    e.preventDefault();
+    return;
+  }
+
+  // Phone validation (8+ digits)
+  const phoneRegex = /^[0-9]{8,}$/;
+  if (!phoneRegex.test(phone)) {
+    alert("Phone number must contain at least 8 digits.");
+    e.preventDefault();
+    return;
+  }
+
+  // Description - minimum 20 words
+  const wordCount = description.trim().split(/\s+/).length;
+  if (wordCount < 3) {
+    alert("Description must contain at least 20 words.");
+    e.preventDefault();
+    return;
+  }
+
+  // Password match and length
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters long.");
+    e.preventDefault();
+    return;
+  }
+  if (password !== confirmPassword) {
+    alert("Passwords do not match.");
+    e.preventDefault();
+    return;
+  }
+
+  // Birthday validation
+  const today = new Date().toISOString().split("T")[0];
+  if (birthday >= today) {
+    alert("Birthday cannot be today or in the future.");
+    e.preventDefault();
+    return;
+  }
+});
+</script>
+
+

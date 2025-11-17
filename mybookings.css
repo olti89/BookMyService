@@ -1,0 +1,151 @@
+/* My Bookings Section */
+.bookings-section {
+  padding: 80px 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.bookings-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #374151;
+}
+
+.booking-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.booking-card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-5px);
+}
+
+.booking-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.booking-card p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.booking-card button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  background-color: rgb(220, 38, 38); /* red */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.booking-card button:hover {
+  background-color: rgb(185, 28, 28);
+}
+
+/* Small Devices (Phones < 480px) */
+@media (max-width: 479px) {
+  .bookings-section {
+    padding: 40px 15px;
+  }
+
+  .bookings-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .booking-card {
+    padding: 20px;
+  }
+
+  .booking-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .booking-card p {
+    font-size: 0.95rem;
+  }
+
+  .booking-card button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablets (480px - 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  .bookings-section h2 {
+    font-size: 2rem;
+  }
+
+  .booking-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .booking-card p {
+    font-size: 1rem;
+  }
+
+  .booking-card button {
+    padding: 10px 18px;
+  }
+}
+
+/* Medium Devices (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .booking-card {
+    padding: 25px;
+  }
+
+  .booking-card h3 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Large Screens (Desktops 1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .booking-card {
+    padding: 30px;
+  }
+
+  .booking-card h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Extra Large Screens (1440px+) */
+@media (min-width: 1440px) {
+  .booking-card {
+    padding: 40px;
+  }
+
+  .booking-card h3 {
+    font-size: 1.6rem;
+  }
+
+  .booking-card p {
+    font-size: 1.1rem;
+  }
+
+  .booking-card button {
+    font-size: 1rem;
+    padding: 12px 24px;
+  }
+}
+
